@@ -352,13 +352,17 @@ int APA_ENTRYPOINT(int argc, char *argv[])
 	{
 		if(hddDevices[i].status<2)
 		{
-			if((hddDevices[i].status != 1) && apaJournalRestore(i) != 0)
-			{
-				APA_PRINTF(APA_DRV_NAME": error: log check failed.\n");
-				return hddInitError();
-			}
 			if(apaGetFormat(i, &hddDevices[i].format))
+			{
+				if(apaJournalRestore(i) != 0)
+				{
+					APA_PRINTF(APA_DRV_NAME": error: log check failed.\n");
+					return hddInitError();
+				}
 				hddDevices[i].status--;
+			}
+			else
+				apaJournalInit();
 			APA_PRINTF(APA_DRV_NAME": drive status %d, format version %08x\n",
 				hddDevices[i].status, hddDevices[i].format);
 		}

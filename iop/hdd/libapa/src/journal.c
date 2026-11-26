@@ -37,10 +37,15 @@ int apaJournalFlush(s32 device)
 	return 0;
 }
 
-int apaJournalReset(s32 device)
+void apaJournalInit(void)
 {
 	memset(&journalBuf, 0, sizeof(apa_journal_t));
 	journalBuf.magic=APAL_MAGIC;
+}
+
+int apaJournalReset(s32 device)
+{
+	apaJournalInit();
 	return apaJournalFlush(device);
 }
 
